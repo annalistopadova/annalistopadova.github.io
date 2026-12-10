@@ -37,7 +37,7 @@ header{display:flex;justify-content:space-between;align-items:baseline;margin-bo
 .modal-title-block{position:relative;z-index:2;text-align:left;max-width:520px}
 .modal-meta{font-size:.85rem;color:rgba(255,255,255,.85);margin-bottom:6px}
 .modal-title{font-family:'Newsreader',Georgia,serif;font-size:clamp(2.4rem,5vw,4rem);font-weight:400;line-height:1.08}
-.modal-desc-block{position:relative;z-index:2;max-width:420px;font-size:.98rem;line-height:1.65;color:rgba(255,255,255,.95);white-space:pre-line;margin-left:auto}
+.modal-desc-block{position:relative;z-index:2;width:4cm;max-width:100%;font-size:.82rem;line-height:1.55;color:rgba(255,255,255,.95);white-space:pre-line;margin-left:auto;text-align:left}
 .curve-section{background:#fff;padding:70px 28px 120px}
 .curve-gallery{max-width:960px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
 .curve-item{width:84px;height:84px;object-fit:cover;cursor:zoom-in;border:1px solid rgba(0,0,0,.08);transition:.25s;display:block}
@@ -66,14 +66,14 @@ header{display:flex;justify-content:space-between;align-items:baseline;margin-bo
 <div class="lightbox" id="lightbox"><button class="lb-nav lb-prev" id="lbPrev">←</button><div id="lbStage"></div><button class="lb-nav lb-next" id="lbNext">→</button><div class="lb-count" id="lbCount"></div></div>
 <script>
 const projekty=[
-{cislo:"01.",rok:"2026",nazev:"Dozvuky",popis:"Doplnit popis projektu Dozvuky...",barva:"#d4e157",fotky:[],video:""},
-{cislo:"02.",rok:"2026",nazev:"GATE 03",popis:"Doplnit popis projektu GATE 03...",barva:"#90caf9",fotky:[],video:""},
-{cislo:"03.",rok:"2026",nazev:"TouchDesigner",popis:"Experimenty a vizuály v TouchDesigneru...",barva:"#80cbc4",fotky:[],video:""},
-{cislo:"04.",rok:"2020–2026",nazev:"Photodiary",popis:"Výběr z fotografického deníku z let 2020–2026...",barva:"#ffe082",fotky:[],video:""},
-{cislo:"05.",rok:"2020–2026",nazev:"Skicy",popis:"Skicáky, kresby a rychlé záznamy nápadů...",barva:"#ef9a9a",fotky:[],video:""},
-{cislo:"06.",rok:"2022–2026",nazev:"Figurativní kresba",popis:"Studie figury z let 2022–2026...",barva:"#ce93d8",fotky:[],video:""},
-{cislo:"07.",rok:"2024",nazev:"Bzukot",popis:"Klauzurní práce a výstava (2024).\n\nSem můžete dopsat více informací o instalaci a samotné výstavě...",barva:"#ffcc80",fotky:[],video:""},
-{cislo:"08.",rok:"Strakonice",nazev:"Workshop: Zanechat stopu",popis:"Klauzurní práce a workshop v Knihodělně ve Strakonicích.\n\nSem můžete dopsat průběh workshopu a výsledky...",barva:"#b0bec5",fotky:[],video:""}
+{cislo:"01.",rok:"2026",nazev:"Dozvuky",popis:"Dozvuky jsou mým nejaktuálnějším projektem. Nejprve vytvářím skicu, která jednoduše vyjadřuje můj pocit z\u00a0hudby. Tu potom pomocí umělé inteligence převádím do kódu v\u00a0JavaScriptu, který v\u00a0reálném čase analyzuje frekvence zvuku. Jednotlivá frekvenční pásma mají přiřazenou vlastní vizuální funkci, díky čemuž vznikají neopakovatelné kombinace tvořící složitější patterny. Tímto procesem vzniká syntéza mé subjektivní představy o\u00a0podobě zvuku a\u00a0jeho technické, „přesné“ podoby.",barva:"#d4e157",fotky:[],video:""},
+{cislo:"02.",rok:"2026",nazev:"GATE 03",popis:"Doplnit popis projektu GATE\u00a003...",barva:"#90caf9",fotky:[],video:""},
+{cislo:"03.",rok:"2026",nazev:"TouchDesigner",popis:"Moje dosavadní experimenty v\u00a0TouchDesigneru.",barva:"#80cbc4",fotky:[],video:""},
+{cislo:"04.",rok:"2020–2026",nazev:"Photodiary",popis:"Sběr fotografií pořízených na iPhone a\u00a0digitálních fotek od roku 2020 až do současnosti.",barva:"#ffe082",fotky:[],video:""},
+{cislo:"05.",rok:"2020–2026",nazev:"Skicy",popis:"Skicáky, kresby a\u00a0rychlé záznamy nápadů...",barva:"#ef9a9a",fotky:[],video:""},
+{cislo:"06.",rok:"2022–2026",nazev:"Figurativní kresba",popis:"Studie figury z\u00a0let 2022–2026...",barva:"#ce93d8",fotky:[],video:""},
+{cislo:"07.",rok:"2024",nazev:"Bzukot",popis:"Klauzurní práce, 2.\u00a0ročník, okno jako filmová vitráž.\n\nTématem vitráže je proměna vážky. První a\u00a0poslední část procesu tvoří obtékání obrysu textem, tištěné na pauzovacím papíře. První text je úryvek z\u00a0Proměny Franze Kafky, část, ve které se hlas Řehoře Samsy mění k\u00a0nepoznání. Druhá je potom tvořena pouze znaky (nerozluštitelnou broučí řečí). Dvě mezifáze hmyzí proměny jsou tištěné snímky z\u00a0výukového filmu, které jsou prořezávané a\u00a0společně s\u00a0barevným pauzákem a\u00a0linkami z\u00a0černého papíru tvoří dojem vitráže.",barva:"#ffcc80",fotky:[],video:""},
+{cislo:"08.",rok:"Strakonice",nazev:"Workshop: Zanechat stopu",popis:"Hlavní téma dvoudenního workshopu v\u00a0Knihodělně ve Strakonicích byla tvorba alba na artefakty všedního dne. Každý vyprázdní kapsy, kabelku či tašku a\u00a0vybere věci, které by byly normálně považovány za nepořádek (jízdenky, knoflíky, papírky atd.). Těmi potom naplníme naše album a\u00a0doplníme informacemi o\u00a0předmětu (kde, kdy a\u00a0jak se k\u00a0nám dostal). Zanecháme tak jejich stopu. Účastníci si vyzkoušeli různé alternativy uchovávání předmětů různých tvarů v\u00a0albu, potahování a\u00a0vytváření desek a\u00a0jednoduchou knižní vazbu.",barva:"#b0bec5",fotky:[],video:""}
 ];
 const demo=["#d4e157","#90caf9","#80cbc4","#ffe082","#ef9a9a","#ce93d8","#ffcc80","#b0bec5","#a5d6a7","#f48fb1"];
 function krivka(idx,p){const t=idx%6;return t===0?Math.pow(1-p,1.8)*82:t===1?Math.pow(p,1.7)*82:t===2?Math.sin(p*Math.PI)*78+4:t===3?41+Math.cos(p*Math.PI*2)*38:t===4?82-Math.sin(p*Math.PI)*76:41+Math.sin(p*Math.PI*2.5)*38;}
