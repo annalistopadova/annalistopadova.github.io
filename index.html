@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://gstatic.com" crossorigin>
 <link href="https://googleapis.com" rel="stylesheet">
 <style>
-:root{--bg:#fff;--text:#111;--muted:#555;--border:#e5e5e5}
+:root{--bg:#0b0b0b;--text:#f5f5f5;--muted:#999;--border:#2a2a2a}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;padding:36px 28px 120px;-webkit-font-smoothing:antialiased}
 header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:65px;flex-wrap:wrap;gap:16px}
@@ -19,19 +19,19 @@ header{display:flex;justify-content:space-between;align-items:baseline;margin-bo
 .site-contact a:hover{border-color:var(--text)}
 .project-list{display:flex;flex-direction:column;gap:10px;max-width:1150px}
 .project-row{display:flex;align-items:center;flex-wrap:wrap;gap:14px;cursor:pointer;padding:4px 0;transition:.2s}
-.project-list:hover .project-row{opacity:.45}
+.project-list:hover .project-row{opacity:.4}
 .project-list .project-row:hover{opacity:1;transform:translateX(6px)}
 .row-title{font-family:'Newsreader',Georgia,serif;font-size:clamp(2.1rem,5vw,3.4rem);font-weight:400;line-height:1.12}
-.row-thumb{width:clamp(36px,4.5vw,48px);height:clamp(36px,4.5vw,48px);object-fit:cover;flex-shrink:0;background:#f0f0f0;transition:.25s}
+.row-thumb{width:clamp(36px,4.5vw,48px);height:clamp(36px,4.5vw,48px);object-fit:cover;flex-shrink:0;background:#1e1e1e;transition:.25s}
 .project-row:hover .row-thumb{transform:scale(1.12)}
-.row-meta{font-size:.85rem;font-weight:500;align-self:flex-start;margin-top:6px}
-.modal-overlay{display:none;position:fixed;inset:0;background:#fff;z-index:1000;overflow-y:auto}
+.row-meta{font-size:.85rem;font-weight:500;align-self:flex-start;margin-top:6px;color:var(--muted)}
+.modal-overlay{display:none;position:fixed;inset:0;background:var(--bg);z-index:1000;overflow-y:auto}
 .modal-overlay.active{display:block;animation:fadeIn .25s ease}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-.close-btn{position:fixed;top:28px;right:28px;background:rgba(255,255,255,.9);color:#111;border:1px solid rgba(0,0,0,.15);padding:8px 18px;border-radius:20px;font-size:.8rem;font-weight:500;cursor:pointer;z-index:50;backdrop-filter:blur(4px)}
-.close-btn:hover{background:#111;color:#fff}
-.modal-hero{position:relative;width:100%;min-height:100vh;padding:90px 28px 60px;display:flex;justify-content:flex-end;align-items:flex-start;overflow:hidden;color:#fff;background:#111}
-.modal-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.45),rgba(0,0,0,.15) 50%,rgba(0,0,0,.35));z-index:1;pointer-events:none}
+.close-btn{position:fixed;top:28px;right:28px;background:rgba(15,15,15,.85);color:#fff;border:1px solid rgba(255,255,255,.25);padding:8px 18px;border-radius:20px;font-size:.8rem;font-weight:500;cursor:pointer;z-index:50;backdrop-filter:blur(6px);transition:.2s}
+.close-btn:hover{background:#fff;color:#111}
+.modal-hero{position:relative;width:100%;min-height:100vh;padding:90px 28px 60px;display:flex;justify-content:flex-end;align-items:flex-start;overflow:hidden;color:#fff;background:#0b0b0b}
+.modal-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.45),rgba(0,0,0,.15) 50%,rgba(0,0,0,.45));z-index:1;pointer-events:none}
 .bg-video-wrap{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
 .bg-video-wrap video{width:100%;height:100%;object-fit:cover}
 .bg-video-wrap iframe{position:absolute;top:50%;left:50%;width:100vw;height:56.25vw;min-height:100vh;min-width:177.77vh;transform:translate(-50%,-50%);border:0}
@@ -40,27 +40,27 @@ header{display:flex;justify-content:space-between;align-items:baseline;margin-bo
 .modal-meta{font-size:.85rem;color:rgba(255,255,255,.85);margin-bottom:6px}
 .modal-title{font-family:'Newsreader',Georgia,serif;font-size:clamp(2.4rem,5vw,4rem);font-weight:400;line-height:1.08;margin-bottom:24px}
 .modal-desc-block{width:6cm;max-width:100%;font-size:.86rem;line-height:1.6;color:rgba(255,255,255,.95);white-space:pre-line;text-align:left}
-.curve-section{background:#fff;padding:70px 28px 120px}
+.curve-section{background:var(--bg);padding:70px 28px 120px}
 .curve-gallery{max-width:960px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
-.curve-item{width:84px;height:84px;object-fit:cover;cursor:zoom-in;border:1px solid rgba(0,0,0,.08);transition:.25s;display:block}
-.curve-item:hover{transform:scale(1.18);box-shadow:0 8px 24px rgba(0,0,0,.12);z-index:5}
-.about-wrap{max-width:1050px;margin:0 auto;padding:100px 28px 120px;display:flex;justify-content:space-between;align-items:flex-start;gap:60px;flex-wrap:wrap}
-.about-left{max-width:460px;flex:1 1 300px}
-.about-title{font-family:'Newsreader',Georgia,serif;font-size:clamp(2.2rem,4vw,3.2rem);font-weight:400;margin-bottom:24px;line-height:1.1}
-.about-text{font-size:.98rem;line-height:1.68;color:#222;white-space:pre-line;margin-bottom:36px}
+.curve-item{width:84px;height:84px;object-fit:cover;cursor:zoom-in;border:1px solid rgba(255,255,255,.12);transition:.25s;display:block}
+.curve-item:hover{transform:scale(1.18);box-shadow:0 8px 24px rgba(0,0,0,.6);z-index:5}
+.about-hero{position:relative;width:100%;min-height:100vh;padding:90px 28px 60px;display:flex;align-items:flex-start;overflow:hidden;color:#fff;background:#0b0b0b}
+.about-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,rgba(0,0,0,.65) 0%,rgba(0,0,0,.3) 55%,rgba(0,0,0,.15) 100%);z-index:1;pointer-events:none}
+.about-bg-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.about-content{position:relative;z-index:2;max-width:440px}
+.about-title{font-family:'Newsreader',Georgia,serif;font-size:clamp(2.4rem,4.5vw,3.6rem);font-weight:400;margin-bottom:22px;line-height:1.1}
+.about-text{font-size:1rem;line-height:1.65;color:rgba(255,255,255,.95);white-space:pre-line;margin-bottom:36px}
 .about-links{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
-.about-links a{color:var(--text);text-decoration:none;font-size:.95rem;border-bottom:1px solid var(--border);padding-bottom:3px;transition:.2s}
-.about-links a:hover{border-color:var(--text)}
-.about-right{flex:0 0 auto;width:clamp(260px,34vw,380px)}
-.about-photo{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#d4e157}
-.lightbox{display:none;position:fixed;inset:0;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);z-index:2000;align-items:center;justify-content:center;padding:30px;cursor:zoom-out}
+.about-links a{color:#fff;text-decoration:none;font-size:.95rem;border-bottom:1px solid rgba(255,255,255,.45);padding-bottom:3px;transition:.2s}
+.about-links a:hover{border-color:#fff}
+.lightbox{display:none;position:fixed;inset:0;background:rgba(11,11,11,.96);backdrop-filter:blur(8px);z-index:2000;align-items:center;justify-content:center;padding:30px;cursor:zoom-out}
 .lightbox.active{display:flex;animation:fadeIn .2s ease}
-.lightbox-content{max-width:84vw;max-height:86vh;box-shadow:0 20px 50px rgba(0,0,0,.1);cursor:default}
-.lb-nav{position:fixed;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.9);border:1px solid rgba(0,0,0,.15);color:#111;width:44px;height:44px;border-radius:50%;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.2s;z-index:2010}
-.lb-nav:hover{background:#111;color:#fff}
+.lightbox-content{max-width:84vw;max-height:86vh;box-shadow:0 20px 50px rgba(0,0,0,.5);cursor:default}
+.lb-nav{position:fixed;top:50%;transform:translateY(-50%);background:rgba(20,20,20,.9);border:1px solid rgba(255,255,255,.2);color:#fff;width:44px;height:44px;border-radius:50%;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.2s;z-index:2010}
+.lb-nav:hover{background:#fff;color:#111}
 .lb-prev{left:24px}.lb-next{right:24px}
-.lb-count{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);font-size:.8rem;color:#555;pointer-events:none}
-@media(max-width:750px){.modal-hero{justify-content:flex-start}.modal-right-col{align-items:flex-start;text-align:left}.curve-item{width:68px;height:68px}.lb-prev{left:12px}.lb-next{right:12px}.about-right{width:100%}}
+.lb-count{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);font-size:.8rem;color:#999;pointer-events:none}
+@media(max-width:750px){.modal-hero{justify-content:flex-start}.modal-right-col{align-items:flex-start;text-align:left}.curve-item{width:68px;height:68px}.lb-prev{left:12px}.lb-next{right:12px}}
 </style>
 </head>
 <body>
@@ -79,19 +79,19 @@ header{display:flex;justify-content:space-between;align-items:baseline;margin-bo
 </div>
 <div class="modal-overlay" id="aboutModal">
 <button class="close-btn" id="closeAbout">Zavřít ✕</button>
-<div class="about-wrap">
-<div class="about-left">
+<div class="about-hero">
+<img src="" id="aBgImg" class="about-bg-img" alt="Anna Listopadová">
+<div class="about-content">
 <h2 class="about-title">Anna Listopadová</h2>
 <p class="about-text" id="aText"></p>
 <div class="about-links" id="aLinks"></div>
 </div>
-<div class="about-right" id="aMedia"></div>
 </div>
 </div>
 <div class="lightbox" id="lightbox"><button class="lb-nav lb-prev" id="lbPrev">←</button><div id="lbStage"></div><button class="lb-nav lb-next" id="lbNext">→</button><div class="lb-count" id="lbCount"></div></div>
 <script>
 const oMne={
-text:"Sem napište pár vět o\u00a0sobě, svém studiu a\u00a0tvorbě...",
+text:"Glad to see you here :) Toto je první verze mého webového portfolia, budu ráda, když se podíváš i\u00a0na můj životopis nebo motivační dopis.\n\nPokud máš jakékoliv otázky, hit me up.",
 fotka:"IMG_6972.jpg",
 zivotopis:"životopis.png",
 motivacniDopis:"motivační%20dopis.png"
@@ -111,8 +111,8 @@ function krivka(idx,p){const t=idx%6;return t===0?Math.pow(1-p,1.8)*82:t===1?Mat
 const list=document.getElementById("list"),modal=document.getElementById("modal"),aboutModal=document.getElementById("aboutModal"),lb=document.getElementById("lightbox"),lbStage=document.getElementById("lbStage"),lbCount=document.getElementById("lbCount");
 document.getElementById("openAbout").onclick=()=>{
 document.getElementById("aText").textContent=oMne.text;
+document.getElementById("aBgImg").src=oMne.fotka;
 document.getElementById("aLinks").innerHTML=`<a href="${oMne.zivotopis}" target="_blank" rel="noopener">Životopis (CV) ↗</a><a href="${oMne.motivacniDopis}" target="_blank" rel="noopener">Motivační dopis ↗</a><a href="mailto:annna.listopadova@gmail.com">annna.listopadova@gmail.com</a><a href="https://instagram.com" target="_blank" rel="noopener">Instagram (@anlistopadovana) ↗</a>`;
-document.getElementById("aMedia").innerHTML=oMne.fotka?`<img src="${oMne.fotka}" class="about-photo" alt="Anna Listopadová">`:`<div class="about-photo" style="display:flex;align-items:flex-end;padding:20px;font-size:.8rem;color:rgba(0,0,0,.6)">Místo pro vaši fotku</div>`;
 aboutModal.classList.add("active");aboutModal.scrollTop=0;document.body.style.overflow="hidden";
 };
 let aktItems=[],aktIsImg=false,aktIdx=0;
@@ -128,13 +128,13 @@ document.getElementById("lbNext").onclick=e=>{e.stopPropagation();ukazLb(aktIdx+
 lb.onclick=()=>lb.classList.remove("active");
 projekty.forEach((p,idx)=>{
 const row=document.createElement("div");row.className="project-row";
-const th=p.fotky.length?`<img src="${p.fotky[0]}" class="row-thumb" alt="">`:`<span class="row-thumb" style="background:${p.barva||'#e0e0e0'}"></span>`;
+const th=p.fotky.length?`<img src="${p.fotky[0]}" class="row-thumb" alt="">`:`<span class="row-thumb" style="background:${p.barva||'#222'}"></span>`;
 row.innerHTML=`<span class="row-title">${p.nazev}</span>${th}<span class="row-meta">${p.cislo} ${p.rok}</span>`;
 row.onclick=()=>{
 document.getElementById("mMeta").textContent=p.cislo+" — "+p.rok;document.getElementById("mTitle").textContent=p.nazev;document.getElementById("mDesc").textContent=p.popis;
 const vb=document.getElementById("mVideoBg");vb.innerHTML="";
 if(p.video){if(p.video.includes("http")){vb.innerHTML=`<iframe src="${p.video}" allow="autoplay; fullscreen"></iframe>`;}else{const v=document.createElement("video");v.src=p.video;v.autoplay=v.loop=v.muted=v.playsInline=true;vb.appendChild(v);}}
-else{vb.innerHTML=`<div class="demo-vid" style="background:linear-gradient(135deg,${p.barva||'#333'} 0%,#1c1c1c 100%)">Místo pro video na pozadí (sjeďte dolů pro galerii ↓)</div>`;}
+else{vb.innerHTML=`<div class="demo-vid" style="background:linear-gradient(135deg,${p.barva||'#333'} 0%,#0b0b0b 100%)">Místo pro video na pozadí (sjeďte dolů pro galerii ↓)</div>`;}
 const gal=document.getElementById("mGallery");gal.innerHTML="";
 const items=p.fotky.length?p.fotky:demo;
 items.forEach((it,i)=>{
