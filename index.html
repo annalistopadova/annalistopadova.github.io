@@ -28,7 +28,7 @@ header{display:flex;justify-content:space-between;align-items:baseline;margin-bo
 .modal-overlay.active{display:block;animation:fadeIn .25s ease}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 .close-btn{position:fixed;top:28px;right:28px;background:var(--text);color:var(--bg);border:none;padding:8px 18px;border-radius:20px;font-size:.8rem;font-weight:500;cursor:pointer;z-index:50}
-.modal-hero{position:relative;width:100%;min-height:85vh;padding:90px 28px 60px;display:flex;justify-content:space-between;align-items:flex-start;gap:40px;flex-wrap:wrap;overflow:hidden}
+.modal-hero{position:relative;width:100%;min-height:65vh;padding:90px 28px 40px;display:flex;justify-content:space-between;align-items:flex-start;gap:40px;flex-wrap:wrap;overflow:hidden}
 .modal-hero.has-video{min-height:100vh;color:#fff;background:#000}
 .modal-hero.has-video::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.5) 0%,rgba(0,0,0,.15) 60%,rgba(0,0,0,.4) 100%);z-index:1;pointer-events:none}
 .modal-hero.has-video .modal-desc-block,.modal-hero.has-video .modal-meta{color:rgba(255,255,255,.92)}
@@ -39,13 +39,13 @@ header{display:flex;justify-content:space-between;align-items:baseline;margin-bo
 .modal-title-block{position:relative;z-index:2;text-align:right;margin-left:auto}
 .modal-meta{font-size:.85rem;color:var(--muted);margin-bottom:6px}
 .modal-title{font-family:'Newsreader',Georgia,serif;font-size:clamp(2.4rem,5vw,4rem);font-weight:400;line-height:1.08}
-.curve-section{background:#fff;padding:60px 28px 120px}
+.curve-section{background:#fff;padding:20px 28px 120px}
 .curve-gallery{max-width:960px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
-.curve-item{width:84px;height:84px;object-fit:cover;cursor:zoom-in;background:#f4f4f4;border:1px solid #eee;transition:.25s}
+.curve-item{width:84px;height:84px;object-fit:cover;cursor:zoom-in;border:1px solid rgba(0,0,0,.08);transition:.25s;display:block}
 .curve-item:hover{transform:scale(1.18);box-shadow:0 8px 24px rgba(0,0,0,.12);z-index:5}
 .lightbox{display:none;position:fixed;inset:0;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);z-index:2000;align-items:center;justify-content:center;padding:30px;cursor:zoom-out}
 .lightbox.active{display:flex;animation:fadeIn .2s ease}
-.lightbox img{max-width:92vw;max-height:90vh;object-fit:contain;box-shadow:0 20px 50px rgba(0,0,0,.1)}
+.lightbox-content{max-width:92vw;max-height:90vh;box-shadow:0 20px 50px rgba(0,0,0,.1)}
 @media(max-width:700px){.modal-title-block{text-align:left;margin-left:0}.curve-item{width:68px;height:68px}}
 </style>
 </head>
@@ -67,7 +67,7 @@ header{display:flex;justify-content:space-between;align-items:baseline;margin-bo
 </div>
 <div class="curve-section" id="mCurveSec"><div class="curve-gallery" id="mGallery"></div></div>
 </div>
-<div class="lightbox" id="lightbox"><img id="lightboxImg" src="" alt=""></div>
+<div class="lightbox" id="lightbox"></div>
 <script>
 const projekty=[
 {cislo:"01.",rok:"2026",nazev:"Dozvuky",popis:"Doplnit popis projektu Dozvuky...",barvaCtverecku:"#d4e157",fotky:[],video:""},
@@ -79,7 +79,8 @@ const projekty=[
 {cislo:"07.",rok:"2024",nazev:"Bzukot",popis:"Klauzurní práce a výstava (2024).\n\nSem můžete dopsat více informací o instalaci a samotné výstavě...",barvaCtverecku:"#ffcc80",fotky:[],video:""},
 {cislo:"08.",rok:"Strakonice",nazev:"Workshop: Zanechat stopu",popis:"Klauzurní práce a workshop v Knihodělně ve Strakonicích.\n\nSem můžete dopsat průběh workshopu a výsledky...",barvaCtverecku:"#b0bec5",fotky:[],video:""}
 ];
-const list=document.getElementById("list"),modal=document.getElementById("modal"),lightbox=document.getElementById("lightbox"),lightboxImg=document.getElementById("lightboxImg");
+const demoBarvy=["#d4e157","#90caf9","#80cbc4","#ffe082","#ef9a9a","#ce93d8","#ffcc80","#b0bec5","#a5d6a7","#f48fb1"];
+const list=document.getElementById("list"),modal=document.getElementById("modal"),lightbox=document.getElementById("lightbox");
 projekty.forEach(p=>{
 const row=document.createElement("div");row.className="project-row";
 const thumb=p.fotky.length>0?`<img src="${p.fotky[0]}" class="row-thumb" alt="">`:`<span class="row-thumb" style="background:${p.barvaCtverecku||'#e0e0e0'}"></span>`;
@@ -94,15 +95,22 @@ hero.classList.add("has-video");
 if(p.video.includes("http")){vidBg.innerHTML=`<iframe src="${p.video}" allow="autoplay; fullscreen"></iframe>`;}
 else{const v=document.createElement("video");v.src=p.video;v.autoplay=true;v.loop=true;v.muted=true;v.playsInline=true;vidBg.appendChild(v);}
 }else{hero.classList.remove("has-video");}
-const gallery=document.getElementById("mGallery"),curveSec=document.getElementById("mCurveSec");gallery.innerHTML="";
-curveSec.style.display=p.fotky.length>0?"block":"none";
-const total=p.fotky.length;
-p.fotky.forEach((src,i)=>{
-const img=document.createElement("img");img.src=src;img.className="curve-item";
+const gallery=document.getElementById("mGallery");gallery.innerHTML="";
+const polozky=p.fotky.length>0?p.fotky:demoBarvy;
+const total=polozky.length;
+polozky.forEach((item,i)=>{
+const el=p.fotky.length>0?document.createElement("img"):document.createElement("div");
+if(p.fotky.length>0){el.src=item;}else{el.style.background=item;}
+el.className="curve-item";
 const prog=total>1?i/(total-1):0.5;
-img.style.marginLeft=`${Math.pow(1-prog,1.8)*82}%`;
-img.addEventListener("click",()=>{lightboxImg.src=src;lightbox.classList.add("active");});
-gallery.appendChild(img);
+el.style.marginLeft=`${Math.pow(1-prog,1.8)*82}%`;
+el.addEventListener("click",()=>{
+lightbox.innerHTML="";
+if(p.fotky.length>0){const big=document.createElement("img");big.src=item;big.className="lightbox-content";lightbox.appendChild(big);}
+else{const big=document.createElement("div");big.style.cssText=`width:400px;height:400px;background:${item}`;big.className="lightbox-content";lightbox.appendChild(big);}
+lightbox.classList.add("active");
+});
+gallery.appendChild(el);
 });
 modal.classList.add("active");modal.scrollTop=0;document.body.style.overflow="hidden";
 });
