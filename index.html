@@ -12,7 +12,8 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;padding:36px 28px 120px;-webkit-font-smoothing:antialiased}
 header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:65px;flex-wrap:wrap;gap:16px}
-.site-title{font-family:'Newsreader',Georgia,serif;font-size:clamp(1.8rem,3.5vw,2.4rem);font-weight:400}
+.site-title{font-family:'Newsreader',Georgia,serif;font-size:clamp(1.8rem,3.5vw,2.4rem);font-weight:400;cursor:pointer;border-bottom:1px solid transparent;transition:.2s}
+.site-title:hover{border-bottom-color:var(--text)}
 .site-contact{font-size:.9rem;color:var(--muted);display:flex;gap:18px;flex-wrap:wrap}
 .site-contact a{color:var(--text);text-decoration:none;border-bottom:1px solid var(--border);padding-bottom:2px}
 .site-contact a:hover{border-color:var(--text)}
@@ -28,6 +29,7 @@ header{display:flex;justify-content:space-between;align-items:baseline;margin-bo
 .modal-overlay.active{display:block;animation:fadeIn .25s ease}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 .close-btn{position:fixed;top:28px;right:28px;background:rgba(255,255,255,.9);color:#111;border:1px solid rgba(0,0,0,.15);padding:8px 18px;border-radius:20px;font-size:.8rem;font-weight:500;cursor:pointer;z-index:50;backdrop-filter:blur(4px)}
+.close-btn:hover{background:#111;color:#fff}
 .modal-hero{position:relative;width:100%;min-height:100vh;padding:90px 28px 60px;display:flex;justify-content:flex-end;align-items:flex-start;overflow:hidden;color:#fff;background:#111}
 .modal-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.45),rgba(0,0,0,.15) 50%,rgba(0,0,0,.35));z-index:1;pointer-events:none}
 .bg-video-wrap{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
@@ -42,6 +44,15 @@ header{display:flex;justify-content:space-between;align-items:baseline;margin-bo
 .curve-gallery{max-width:960px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
 .curve-item{width:84px;height:84px;object-fit:cover;cursor:zoom-in;border:1px solid rgba(0,0,0,.08);transition:.25s;display:block}
 .curve-item:hover{transform:scale(1.18);box-shadow:0 8px 24px rgba(0,0,0,.12);z-index:5}
+.about-wrap{max-width:1050px;margin:0 auto;padding:100px 28px 120px;display:flex;justify-content:space-between;align-items:flex-start;gap:60px;flex-wrap:wrap}
+.about-left{max-width:460px;flex:1 1 300px}
+.about-title{font-family:'Newsreader',Georgia,serif;font-size:clamp(2.2rem,4vw,3.2rem);font-weight:400;margin-bottom:24px;line-height:1.1}
+.about-text{font-size:.98rem;line-height:1.68;color:#222;white-space:pre-line;margin-bottom:36px}
+.about-links{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.about-links a{color:var(--text);text-decoration:none;font-size:.95rem;border-bottom:1px solid var(--border);padding-bottom:3px;transition:.2s}
+.about-links a:hover{border-color:var(--text)}
+.about-right{flex:0 0 auto;width:clamp(260px,34vw,380px)}
+.about-photo{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#d4e157}
 .lightbox{display:none;position:fixed;inset:0;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);z-index:2000;align-items:center;justify-content:center;padding:30px;cursor:zoom-out}
 .lightbox.active{display:flex;animation:fadeIn .2s ease}
 .lightbox-content{max-width:84vw;max-height:86vh;box-shadow:0 20px 50px rgba(0,0,0,.1);cursor:default}
@@ -49,12 +60,12 @@ header{display:flex;justify-content:space-between;align-items:baseline;margin-bo
 .lb-nav:hover{background:#111;color:#fff}
 .lb-prev{left:24px}.lb-next{right:24px}
 .lb-count{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);font-size:.8rem;color:#555;pointer-events:none}
-@media(max-width:750px){.modal-hero{justify-content:flex-start}.modal-right-col{align-items:flex-start;text-align:left}.curve-item{width:68px;height:68px}.lb-prev{left:12px}.lb-next{right:12px}}
+@media(max-width:750px){.modal-hero{justify-content:flex-start}.modal-right-col{align-items:flex-start;text-align:left}.curve-item{width:68px;height:68px}.lb-prev{left:12px}.lb-next{right:12px}.about-right{width:100%}}
 </style>
 </head>
 <body>
 <header>
-<h1 class="site-title">Anna Listopadová</h1>
+<h1 class="site-title" id="openAbout" title="O mně">Anna Listopadová</h1>
 <div class="site-contact"><a href="mailto:annna.listopadova@gmail.com">annna.listopadova@gmail.com</a><a href="https://instagram.com" target="_blank" rel="noopener">Instagram (@anlistopadovana) ↗</a></div>
 </header>
 <main class="project-list" id="list"></main>
@@ -62,16 +73,29 @@ header{display:flex;justify-content:space-between;align-items:baseline;margin-bo
 <button class="close-btn" id="closeModal">Zavřít ✕</button>
 <div class="modal-hero" id="mHero">
 <div class="bg-video-wrap" id="mVideoBg"></div>
-<div class="modal-right-col">
-<div class="modal-meta" id="mMeta"></div>
-<h2 class="modal-title" id="mTitle"></h2>
-<div class="modal-desc-block" id="mDesc"></div>
-</div>
+<div class="modal-right-col"><div class="modal-meta" id="mMeta"></div><h2 class="modal-title" id="mTitle"></h2><div class="modal-desc-block" id="mDesc"></div></div>
 </div>
 <div class="curve-section"><div class="curve-gallery" id="mGallery"></div></div>
 </div>
+<div class="modal-overlay" id="aboutModal">
+<button class="close-btn" id="closeAbout">Zavřít ✕</button>
+<div class="about-wrap">
+<div class="about-left">
+<h2 class="about-title">Anna Listopadová</h2>
+<p class="about-text" id="aText"></p>
+<div class="about-links" id="aLinks"></div>
+</div>
+<div class="about-right" id="aMedia"></div>
+</div>
+</div>
 <div class="lightbox" id="lightbox"><button class="lb-nav lb-prev" id="lbPrev">←</button><div id="lbStage"></div><button class="lb-nav lb-next" id="lbNext">→</button><div class="lb-count" id="lbCount"></div></div>
 <script>
+const oMne={
+text:"Sem napište pár vět o\u00a0sobě, svém studiu a\u00a0tvorbě...",
+fotka:"IMG_6972.jpg",
+zivotopis:"životopis.png",
+motivacniDopis:"motivační%20dopis.png"
+};
 const projekty=[
 {cislo:"01.",rok:"2026",nazev:"Dozvuky",popis:"Dozvuky jsou mým nejaktuálnějším projektem. Nejprve vytvářím skicu, která jednoduše vyjadřuje můj pocit z\u00a0hudby. Tu potom pomocí umělé inteligence převádím do kódu v\u00a0JavaScriptu, který v\u00a0reálném čase analyzuje frekvence zvuku. Jednotlivá frekvenční pásma mají přiřazenou vlastní vizuální funkci, díky čemuž vznikají neopakovatelné kombinace tvořící složitější patterny. Tímto procesem vzniká syntéza mé subjektivní představy o\u00a0podobě zvuku a\u00a0jeho technické, „přesné“ podoby.",barva:"#d4e157",fotky:[],video:""},
 {cislo:"02.",rok:"2026",nazev:"GATE 03",popis:"Doplnit popis projektu GATE\u00a003...",barva:"#90caf9",fotky:[],video:""},
@@ -84,7 +108,13 @@ const projekty=[
 ];
 const demo=["#d4e157","#90caf9","#80cbc4","#ffe082","#ef9a9a","#ce93d8","#ffcc80","#b0bec5","#a5d6a7","#f48fb1"];
 function krivka(idx,p){const t=idx%6;return t===0?Math.pow(1-p,1.8)*82:t===1?Math.pow(p,1.7)*82:t===2?Math.sin(p*Math.PI)*78+4:t===3?41+Math.cos(p*Math.PI*2)*38:t===4?82-Math.sin(p*Math.PI)*76:41+Math.sin(p*Math.PI*2.5)*38;}
-const list=document.getElementById("list"),modal=document.getElementById("modal"),lb=document.getElementById("lightbox"),lbStage=document.getElementById("lbStage"),lbCount=document.getElementById("lbCount");
+const list=document.getElementById("list"),modal=document.getElementById("modal"),aboutModal=document.getElementById("aboutModal"),lb=document.getElementById("lightbox"),lbStage=document.getElementById("lbStage"),lbCount=document.getElementById("lbCount");
+document.getElementById("openAbout").onclick=()=>{
+document.getElementById("aText").textContent=oMne.text;
+document.getElementById("aLinks").innerHTML=`<a href="${oMne.zivotopis}" target="_blank" rel="noopener">Životopis (CV) ↗</a><a href="${oMne.motivacniDopis}" target="_blank" rel="noopener">Motivační dopis ↗</a><a href="mailto:annna.listopadova@gmail.com">annna.listopadova@gmail.com</a><a href="https://instagram.com" target="_blank" rel="noopener">Instagram (@anlistopadovana) ↗</a>`;
+document.getElementById("aMedia").innerHTML=oMne.fotka?`<img src="${oMne.fotka}" class="about-photo" alt="Anna Listopadová">`:`<div class="about-photo" style="display:flex;align-items:flex-end;padding:20px;font-size:.8rem;color:rgba(0,0,0,.6)">Místo pro vaši fotku</div>`;
+aboutModal.classList.add("active");aboutModal.scrollTop=0;document.body.style.overflow="hidden";
+};
 let aktItems=[],aktIsImg=false,aktIdx=0;
 function ukazLb(i){
 aktIdx=(i+aktItems.length)%aktItems.length;lbStage.innerHTML="";
@@ -120,8 +150,9 @@ modal.classList.add("active");modal.scrollTop=0;document.body.style.overflow="hi
 };
 list.appendChild(row);
 });
-function zavrit(){modal.classList.remove("active");document.body.style.overflow="auto";document.getElementById("mVideoBg").innerHTML="";}
+function zavrit(){modal.classList.remove("active");aboutModal.classList.remove("active");document.body.style.overflow="auto";document.getElementById("mVideoBg").innerHTML="";}
 document.getElementById("closeModal").onclick=zavrit;
+document.getElementById("closeAbout").onclick=zavrit;
 document.onkeydown=e=>{if(lb.classList.contains("active")){if(e.key==="Escape")lb.classList.remove("active");if(e.key==="ArrowLeft")ukazLb(aktIdx-1);if(e.key==="ArrowRight")ukazLb(aktIdx+1);}else if(e.key==="Escape")zavrit();};
 </script>
 </body>
