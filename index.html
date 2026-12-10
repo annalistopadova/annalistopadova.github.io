@@ -8,64 +8,22 @@
     <link rel="preconnect" href="https://gstatic.com" crossorigin>
     <link href="https://googleapis.com" rel="stylesheet">
     <style>
-        :root { --bg: #ffffff; --text: #111111; --muted: #555555; --border: #e5e5e5; }
+        :root { --bg: #fff; --text: #111; --muted: #555; --border: #e5e5e5; }
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; padding: 36px 28px 120px; -webkit-font-smoothing: antialiased; }
-        
-        /* Horní hlavička */
         header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 65px; flex-wrap: wrap; gap: 16px; }
         .site-title { font-family: 'Newsreader', Georgia, serif; font-size: clamp(1.8rem, 3.5vw, 2.4rem); font-weight: 400; letter-spacing: -0.01em; }
         .site-contact { font-size: 0.9rem; color: var(--muted); display: flex; gap: 18px; flex-wrap: wrap; }
         .site-contact a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--border); padding-bottom: 2px; transition: border-color 0.2s; }
         .site-contact a:hover { border-color: var(--text); }
-
-        /* Seznam projektů pod sebou */
-        .project-list { display: flex; flex-direction: column; gap: 10px; max-width: 1100px; }
-        
-        .project-row {
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 14px;
-            cursor: pointer;
-            padding: 4px 0;
-            transition: opacity 0.2s ease, transform 0.2s ease;
-        }
-        
+        .project-list { display: flex; flex-direction: column; gap: 10px; max-width: 1150px; }
+        .project-row { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; cursor: pointer; padding: 4px 0; transition: opacity 0.2s, transform 0.2s; }
         .project-list:hover .project-row { opacity: 0.45; }
         .project-list .project-row:hover { opacity: 1; transform: translateX(6px); }
-
-        .row-title {
-            font-family: 'Newsreader', Georgia, serif;
-            font-size: clamp(2.1rem, 5vw, 3.4rem);
-            font-weight: 400;
-            line-height: 1.12;
-            letter-spacing: -0.015em;
-        }
-
-        /* Malý čtvereček vedle názvu */
-        .row-thumb {
-            width: clamp(36px, 4.5vw, 48px);
-            height: clamp(36px, 4.5vw, 48px);
-            object-fit: cover;
-            display: inline-block;
-            flex-shrink: 0;
-            background: #f0f0f0;
-            transition: transform 0.25s ease;
-        }
+        .row-title { font-family: 'Newsreader', Georgia, serif; font-size: clamp(2.1rem, 5vw, 3.4rem); font-weight: 400; line-height: 1.12; letter-spacing: -0.015em; }
+        .row-thumb { width: clamp(36px, 4.5vw, 48px); height: clamp(36px, 4.5vw, 48px); object-fit: cover; display: inline-block; flex-shrink: 0; background: #f0f0f0; transition: transform 0.25s; }
         .project-row:hover .row-thumb { transform: scale(1.12); }
-
-        /* Číslo a rok nahoře vedle čtverečku */
-        .row-meta {
-            font-family: 'Inter', sans-serif;
-            font-size: 0.85rem;
-            font-weight: 500;
-            color: var(--text);
-            align-self: flex-start;
-            margin-top: 6px;
-        }
-
-        /* Otevřené detailní okno po kliknutí */
+        .row-meta { font-size: 0.85rem; font-weight: 500; color: var(--text); align-self: flex-start; margin-top: 6px; }
         .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(255,255,255,0.96); backdrop-filter: blur(6px); z-index: 1000; overflow-y: auto; padding: 40px 24px; }
         .modal-overlay.active { display: block; animation: fadeIn 0.22s ease; }
         @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
@@ -73,7 +31,7 @@
         .close-btn { position: sticky; top: 0; float: right; background: var(--text); color: var(--bg); border: none; padding: 8px 18px; border-radius: 20px; font-size: 0.8rem; font-weight: 500; cursor: pointer; z-index: 10; }
         .modal-meta { font-size: 0.9rem; color: var(--muted); margin-bottom: 8px; }
         .modal-title { font-family: 'Newsreader', Georgia, serif; font-size: clamp(2.4rem, 5vw, 3.8rem); font-weight: 400; line-height: 1.1; margin-bottom: 24px; }
-        .modal-desc { font-size: 1.05rem; line-height: 1.65; color: #222222; max-width: 620px; margin-bottom: 40px; white-space: pre-line; }
+        .modal-desc { font-size: 1.05rem; line-height: 1.65; color: #222; max-width: 620px; margin-bottom: 40px; white-space: pre-line; }
         .media-list { display: flex; flex-direction: column; gap: 24px; }
         .media-list img, .media-list video { width: 100%; height: auto; display: block; }
         .video-wrapper { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; }
@@ -103,51 +61,80 @@
 </div>
 
 <script>
-    // =========================================================================
-    // TADY UPRAVUJETE SVÉ PROJEKTY (názvy, popisy, fotky i videa)
-    // =========================================================================
     const projekty = [
         {
             cislo: "01.",
             rok: "2026",
-            nazev: "Název prvního projektu",
-            popis: "Sem napište cokoliv o tomto projektu. Může to být krátká poznámka nebo delší příběh o tom, jak věc vznikala.\n\nPodporuje to i více odstavců.",
+            nazev: "Dozvuky",
+            popis: "Doplnit popis projektu Dozvuky...",
             barvaCtverecku: "#d4e157",
-            fotky: [
-                // "fotka1.jpg",
-                // "fotka2.jpg"
-            ],
-            video: "" 
+            fotky: [],
+            video: ""
         },
         {
             cislo: "02.",
             rok: "2026",
-            nazev: "Experimentální video & zvuk",
-            popis: "Ukázka toho, jak tady vypadá projekt s videem.",
+            nazev: "GATE 03",
+            popis: "Doplnit popis projektu GATE 03...",
             barvaCtverecku: "#90caf9",
             fotky: [],
             video: ""
         },
         {
             cislo: "03.",
-            rok: "2025",
-            nazev: "Kresby, koláže a texty",
-            popis: "Další položka v archivu. Po kliknutí se otevře detail projektu.",
-            barvaCtverecku: "#ef9a9a",
+            rok: "2026",
+            nazev: "TouchDesigner",
+            popis: "Experimenty a vizuály v TouchDesigneru...",
+            barvaCtverecku: "#80cbc4",
             fotky: [],
             video: ""
         },
         {
             cislo: "04.",
-            rok: "2025",
-            nazev: "Fotografický deník",
-            popis: "Prostor pro sérii fotografií.",
+            rok: "2020–2026",
+            nazev: "Photodiary",
+            popis: "Výběr z fotografického deníku z let 2020–2026...",
+            barvaCtverecku: "#ffe082",
+            fotky: [],
+            video: ""
+        },
+        {
+            cislo: "05.",
+            rok: "2020–2026",
+            nazev: "Skicy",
+            popis: "Skicáky, kresby a rychlé záznamy nápadů...",
+            barvaCtverecku: "#ef9a9a",
+            fotky: [],
+            video: ""
+        },
+        {
+            cislo: "06.",
+            rok: "2022–2026",
+            nazev: "Figurativní kresba",
+            popis: "Studie figury z let 2022–2026...",
             barvaCtverecku: "#ce93d8",
+            fotky: [],
+            video: ""
+        },
+        {
+            cislo: "07.",
+            rok: "2024",
+            nazev: "Bzukot",
+            popis: "Klauzurní práce a výstava (2024).\n\nSem můžete dopsat více informací o instalaci a samotné výstavě...",
+            barvaCtverecku: "#ffcc80",
+            fotky: [],
+            video: ""
+        },
+        {
+            cislo: "08.",
+            rok: "Strakonice",
+            nazev: "Workshop: Zanechat stopu",
+            popis: "Klauzurní práce a workshop v Knihodělně ve Strakonicích.\n\nSem můžete dopsat průběh workshopu a výsledky...",
+            barvaCtverecku: "#b0bec5",
             fotky: [],
             video: ""
         }
     ];
-    // =========================================================================
 
     const list = document.getElementById("list");
     const modal = document.getElementById("modal");
@@ -155,16 +142,11 @@
     projekty.forEach((p) => {
         const row = document.createElement("div");
         row.className = "project-row";
-
         const thumbHtml = p.fotky.length > 0 
             ? `<img src="${p.fotky[0]}" class="row-thumb" alt="">` 
             : `<span class="row-thumb" style="background:${p.barvaCtverecku || '#e0e0e0'}"></span>`;
 
-        row.innerHTML = `
-            <span class="row-title">${p.nazev}</span>
-            ${thumbHtml}
-            <span class="row-meta">${p.cislo} ${p.rok}</span>
-        `;
+        row.innerHTML = `<span class="row-title">${p.nazev}</span>${thumbHtml}<span class="row-meta">${p.cislo} ${p.rok}</span>`;
 
         row.addEventListener("click", () => {
             document.getElementById("mMeta").textContent = `${p.cislo} — ${p.rok}`;
