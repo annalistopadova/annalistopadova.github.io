@@ -99,7 +99,7 @@ motivacniDopis:"motivační%20dopis.png"
 };
 const projekty=[
 {cislo:"01.",rok:"2026",nazev:"Dozvuky",popis:"Dozvuky jsou mým nejaktuálnějším projektem. Nejprve vytvářím skicu, která jednoduše vyjadřuje můj pocit z\u00a0hudby. Tu potom pomocí umělé inteligence převádím do kódu v\u00a0JavaScriptu, který v\u00a0reálném čase analyzuje frekvence zvuku. Jednotlivá frekvenční pásma mají přiřazenou vlastní vizuální funkci, díky čemuž vznikají neopakovatelné kombinace tvořící složitější patterny. Tímto procesem vzniká syntéza mé subjektivní představy o\u00a0podobě zvuku a\u00a0jeho technické, „přesné“ podoby.",barva:"#d4e157",fotky:[],video:""},
-{cislo:"02.",rok:"2026",nazev:"GATE 03",popis:"Doplnit popis projektu GATE\u00a003...",barva:"#90caf9",fotky:[],video:"gate03.mov"},
+{cislo:"02.",rok:"2026",nazev:"GATE 03",popis:"Doplnit popis projektu GATE\u00a003...",barva:"#90caf9",fotky:["gate1.jpeg","gate2.jpeg","gate3.jpeg","gate4.jpeg","gate5.jpeg","gate6.jpeg","gate7.jpeg","gate8.jpeg","gate9.jpeg","gate10.jpeg","gate11.jpeg"],video:"gate03.mov"},
 {cislo:"03.",rok:"2026",nazev:"TouchDesigner",popis:"Moje dosavadní experimenty v\u00a0TouchDesigneru.",barva:"#80cbc4",fotky:[],video:""},
 {cislo:"04.",rok:"2020–2026",nazev:"Photodiary",popis:"Sběr fotografií pořízených na iPhone a\u00a0digitálních fotek od roku 2020 až do současnosti.",barva:"#ffe082",fotky:[],video:""},
 {cislo:"05.",rok:"2020–2026",nazev:"Skicy",popis:"Skicáky, kresby a\u00a0rychlé záznamy nápadů...",barva:"#ef9a9a",fotky:[],video:""},
@@ -133,8 +133,8 @@ lb.onclick=()=>lb.classList.remove("active");
 projekty.forEach((p,idx)=>{
 const row=document.createElement("div");row.className="project-row";
 let th="";
-if(p.fotky.length){th=`<img src="${p.fotky[0]}" class="row-thumb" alt="">`;}
-else if(p.video&&!p.video.includes("http")){th=`<video src="${p.video}" class="row-thumb" autoplay loop muted playsinline disablePictureInPicture></video>`;}
+if(p.video&&!p.video.includes("http")){th=`<video src="${p.video}" class="row-thumb" autoplay loop muted playsinline disablePictureInPicture></video>`;}
+else if(p.fotky.length){th=`<img src="${p.fotky[0]}" class="row-thumb" alt="">`;}
 else{th=`<span class="row-thumb" style="background:${p.barva||'#222'}"></span>`;}
 row.innerHTML=`<span class="row-title">${p.nazev}</span>${th}<span class="row-meta">${p.cislo} ${p.rok}</span>`;
 row.onclick=()=>{
