@@ -22,7 +22,7 @@ header{display:flex;justify-content:space-between;align-items:baseline;margin-bo
 .project-list:hover .project-row{opacity:.4}
 .project-list .project-row:hover{opacity:1;transform:translateX(6px)}
 .row-title{font-family:'Newsreader',Georgia,serif;font-size:clamp(2.1rem,5vw,3.4rem);font-weight:400;line-height:1.12}
-.row-thumb{width:clamp(36px,4.5vw,48px);height:clamp(36px,4.5vw,48px);object-fit:cover;flex-shrink:0;background:#1e1e1e;transition:.25s}
+.row-thumb{width:clamp(36px,4.5vw,48px);height:clamp(36px,4.5vw,48px);object-fit:cover;flex-shrink:0;background:#1e1e1e;transition:.25s;display:inline-block}
 .project-row:hover .row-thumb{transform:scale(1.12)}
 .row-meta{font-size:.85rem;font-weight:500;align-self:flex-start;margin-top:6px;color:var(--muted)}
 .modal-overlay{display:none;position:fixed;inset:0;background:var(--bg);z-index:1000;overflow-y:auto}
@@ -32,9 +32,10 @@ header{display:flex;justify-content:space-between;align-items:baseline;margin-bo
 .close-btn:hover{background:#fff;color:#111}
 .modal-hero{position:relative;width:100%;min-height:100vh;padding:90px 28px 60px;display:flex;justify-content:flex-end;align-items:flex-start;overflow:hidden;color:#fff;background:#0b0b0b}
 .modal-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.45),rgba(0,0,0,.15) 50%,rgba(0,0,0,.45));z-index:1;pointer-events:none}
-.bg-video-wrap{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
-.bg-video-wrap video{width:100%;height:100%;object-fit:cover}
-.bg-video-wrap iframe{position:absolute;top:50%;left:50%;width:100vw;height:56.25vw;min-height:100vh;min-width:177.77vh;transform:translate(-50%,-50%);border:0}
+.bg-video-wrap{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;user-select:none}
+.bg-video-wrap video{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.bg-video-wrap video::-webkit-media-controls{display:none!important}
+.bg-video-wrap iframe{position:absolute;top:50%;left:50%;width:100vw;height:56.25vw;min-height:100vh;min-width:177.77vh;transform:translate(-50%,-50%);border:0;pointer-events:none}
 .demo-vid{width:100%;height:100%;display:flex;align-items:flex-end;padding:28px;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;color:rgba(255,255,255,.75)}
 .modal-right-col{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-end;text-align:right;max-width:100%}
 .modal-meta{font-size:.85rem;color:rgba(255,255,255,.85);margin-bottom:6px}
@@ -98,7 +99,7 @@ motivacniDopis:"motivační%20dopis.png"
 };
 const projekty=[
 {cislo:"01.",rok:"2026",nazev:"Dozvuky",popis:"Dozvuky jsou mým nejaktuálnějším projektem. Nejprve vytvářím skicu, která jednoduše vyjadřuje můj pocit z\u00a0hudby. Tu potom pomocí umělé inteligence převádím do kódu v\u00a0JavaScriptu, který v\u00a0reálném čase analyzuje frekvence zvuku. Jednotlivá frekvenční pásma mají přiřazenou vlastní vizuální funkci, díky čemuž vznikají neopakovatelné kombinace tvořící složitější patterny. Tímto procesem vzniká syntéza mé subjektivní představy o\u00a0podobě zvuku a\u00a0jeho technické, „přesné“ podoby.",barva:"#d4e157",fotky:[],video:""},
-{cislo:"02.",rok:"2026",nazev:"GATE 03",popis:"Doplnit popis projektu GATE\u00a003...",barva:"#90caf9",fotky:[],video:""},
+{cislo:"02.",rok:"2026",nazev:"GATE 03",popis:"Doplnit popis projektu GATE\u00a003...",barva:"#90caf9",fotky:[],video:"gate03.mov"},
 {cislo:"03.",rok:"2026",nazev:"TouchDesigner",popis:"Moje dosavadní experimenty v\u00a0TouchDesigneru.",barva:"#80cbc4",fotky:[],video:""},
 {cislo:"04.",rok:"2020–2026",nazev:"Photodiary",popis:"Sběr fotografií pořízených na iPhone a\u00a0digitálních fotek od roku 2020 až do současnosti.",barva:"#ffe082",fotky:[],video:""},
 {cislo:"05.",rok:"2020–2026",nazev:"Skicy",popis:"Skicáky, kresby a\u00a0rychlé záznamy nápadů...",barva:"#ef9a9a",fotky:[],video:""},
@@ -131,12 +132,15 @@ document.getElementById("lbNext").onclick=e=>{e.stopPropagation();ukazLb(aktIdx+
 lb.onclick=()=>lb.classList.remove("active");
 projekty.forEach((p,idx)=>{
 const row=document.createElement("div");row.className="project-row";
-const th=p.fotky.length?`<img src="${p.fotky[0]}" class="row-thumb" alt="">`:`<span class="row-thumb" style="background:${p.barva||'#222'}"></span>`;
+let th="";
+if(p.fotky.length){th=`<img src="${p.fotky[0]}" class="row-thumb" alt="">`;}
+else if(p.video&&!p.video.includes("http")){th=`<video src="${p.video}" class="row-thumb" autoplay loop muted playsinline disablePictureInPicture></video>`;}
+else{th=`<span class="row-thumb" style="background:${p.barva||'#222'}"></span>`;}
 row.innerHTML=`<span class="row-title">${p.nazev}</span>${th}<span class="row-meta">${p.cislo} ${p.rok}</span>`;
 row.onclick=()=>{
 document.getElementById("mMeta").textContent=p.cislo+" — "+p.rok;document.getElementById("mTitle").textContent=p.nazev;document.getElementById("mDesc").textContent=p.popis;
 const vb=document.getElementById("mVideoBg");vb.innerHTML="";
-if(p.video){if(p.video.includes("http")){vb.innerHTML=`<iframe src="${p.video}" allow="autoplay; fullscreen"></iframe>`;}else{const v=document.createElement("video");v.src=p.video;v.autoplay=v.loop=v.muted=v.playsInline=true;vb.appendChild(v);}}
+if(p.video){if(p.video.includes("http")){vb.innerHTML=`<iframe src="${p.video}" allow="autoplay; fullscreen"></iframe>`;}else{const v=document.createElement("video");v.src=p.video;v.autoplay=true;v.loop=true;v.muted=true;v.playsInline=true;v.disablePictureInPicture=true;v.controls=false;vb.appendChild(v);v.play().catch(()=>{});}}
 else{vb.innerHTML=`<div class="demo-vid" style="background:linear-gradient(135deg,${p.barva||'#333'} 0%,#0b0b0b 100%)">Místo pro video na pozadí (sjeďte dolů pro galerii ↓)</div>`;}
 const gal=document.getElementById("mGallery");gal.innerHTML="";
 const items=p.fotky.length?p.fotky:demo;
