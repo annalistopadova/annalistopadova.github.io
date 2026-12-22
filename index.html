@@ -34,6 +34,7 @@ header{display:flex;justify-content:space-between;align-items:baseline;margin-bo
 .modal-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.45),rgba(0,0,0,.15) 50%,rgba(0,0,0,.45));z-index:1;pointer-events:none}
 .bg-video-wrap{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;user-select:none}
 .bg-video-wrap video,.bg-video-wrap img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.bg-video-wrap img.zoom-bg{transform:scale(1.06);transform-origin:center}
 .bg-video-wrap video::-webkit-media-controls{display:none!important}
 .bg-video-wrap iframe{position:absolute;top:50%;left:50%;width:100vw;height:56.25vw;min-height:100vh;min-width:177.77vh;transform:translate(-50%,-50%);border:0;pointer-events:none}
 .demo-vid{width:100%;height:100%;display:flex;align-items:flex-end;padding:28px;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;color:rgba(255,255,255,.75)}
@@ -42,7 +43,8 @@ header{display:flex;justify-content:space-between;align-items:baseline;margin-bo
 .modal-title{font-family:'Newsreader',Georgia,serif;font-size:clamp(2.4rem,5vw,4rem);font-weight:400;line-height:1.08;margin-bottom:24px}
 .modal-desc-block{width:6cm;max-width:100%;font-size:.86rem;line-height:1.6;color:rgba(255,255,255,.95);white-space:pre-line;text-align:left}
 .curve-section{position:relative;overflow:hidden;background:var(--bg);margin-top:-1px;padding:70px 28px 120px}
-.curve-bg-img{position:absolute;inset:-2px;width:calc(100% + 4px);height:calc(100% + 4px);object-fit:cover;pointer-events:none;user-select:none;z-index:0}
+.curve-bg-img{position:absolute;top:4cm;left:-2px;width:calc(100% + 4px);height:calc(100% - 4cm + 4px);object-fit:cover;pointer-events:none;user-select:none;z-index:0}
+.curve-bg-img.zoom-bg{transform:scale(1.06);transform-origin:center}
 .curve-gallery{position:relative;z-index:1;max-width:960px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
 .curve-item{width:84px;height:84px;object-fit:cover;cursor:zoom-in;border:1px solid rgba(255,255,255,.12);transition:.25s;display:block}
 .curve-item:hover{transform:scale(1.18);box-shadow:0 8px 24px rgba(0,0,0,.6);z-index:5}
@@ -142,7 +144,9 @@ row.innerHTML=`<span class="row-title">${p.nazev}</span>${th}<span class="row-me
 row.onclick=()=>{
 document.getElementById("mMeta").textContent=p.cislo+" — "+p.rok;document.getElementById("mTitle").textContent=p.nazev;document.getElementById("mDesc").textContent=p.popis;
 const vb=document.getElementById("mVideoBg");vb.innerHTML="";
-if(p.pozadi){
+if(p.nazev==="You are here!"){
+vb.innerHTML=`<img src="pozadi_pruvodce.pdf" class="zoom-bg" alt="">`;
+}else if(p.pozadi){
 vb.innerHTML=`<img src="${p.pozadi}" alt="">`;
 }else if(p.video){
 if(p.video.includes("http")){vb.innerHTML=`<iframe src="${p.video}" allow="autoplay; fullscreen"></iframe>`;}
@@ -152,11 +156,16 @@ vb.innerHTML=`<div class="demo-vid" style="background:linear-gradient(135deg,${p
 }
 const sec=document.querySelector(".curve-section");
 sec.querySelectorAll(".curve-bg-img").forEach(n=>n.remove());
-if(p.nazev==="GATE 03"){
+let curveBgSrc="";
+let curveBgZoom=false;
+if(p.nazev==="GATE 03"){curveBgSrc="pozadi_gate.jpg";}
+else if(p.nazev==="Co ze mě bude a zbude?"){curveBgSrc="pozadi_zbude.pdf";}
+else if(p.nazev==="You are here!"){curveBgSrc="pozadi_pruvodce.pdf";curveBgZoom=true;}
+if(curveBgSrc){
 const bg=document.createElement("img");
-bg.src="pozadi_gate.jpg";
+bg.src=curveBgSrc;
 bg.alt="";
-bg.className="curve-bg-img";
+bg.className=curveBgZoom?"curve-bg-img zoom-bg":"curve-bg-img";
 bg.setAttribute("aria-hidden","true");
 bg.draggable=false;
 sec.prepend(bg);
