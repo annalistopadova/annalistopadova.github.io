@@ -41,8 +41,9 @@ header{display:flex;justify-content:space-between;align-items:baseline;margin-bo
 .modal-meta{font-size:.85rem;color:rgba(255,255,255,.85);margin-bottom:6px}
 .modal-title{font-family:'Newsreader',Georgia,serif;font-size:clamp(2.4rem,5vw,4rem);font-weight:400;line-height:1.08;margin-bottom:24px}
 .modal-desc-block{width:6cm;max-width:100%;font-size:.86rem;line-height:1.6;color:rgba(255,255,255,.95);white-space:pre-line;text-align:left}
-.curve-section{background:var(--bg);padding:70px 28px 120px}
-.curve-gallery{max-width:960px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+.curve-section{position:relative;overflow:hidden;background:var(--bg);padding:70px 28px 120px}
+.curve-bg-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none;z-index:0}
+.curve-gallery{position:relative;z-index:1;max-width:960px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
 .curve-item{width:84px;height:84px;object-fit:cover;cursor:zoom-in;border:1px solid rgba(255,255,255,.12);transition:.25s;display:block}
 .curve-item:hover{transform:scale(1.18);box-shadow:0 8px 24px rgba(0,0,0,.6);z-index:5}
 .about-hero{position:relative;width:100%;min-height:100vh;padding:90px 28px 60px;display:flex;align-items:flex-start;overflow:hidden;color:#fff;background:#0b0b0b}
@@ -148,6 +149,17 @@ if(p.video.includes("http")){vb.innerHTML=`<iframe src="${p.video}" allow="autop
 else{const v=document.createElement("video");v.src=p.video;v.autoplay=true;v.loop=true;v.muted=true;v.playsInline=true;v.disablePictureInPicture=true;v.controls=false;vb.appendChild(v);v.play().catch(()=>{});}
 }else{
 vb.innerHTML=`<div class="demo-vid" style="background:linear-gradient(135deg,${p.barva||'#333'} 0%,#0b0b0b 100%)">Místo pro video na pozadí (sjeďte dolů pro galerii ↓)</div>`;
+}
+const sec=document.querySelector(".curve-section");
+sec.querySelectorAll(".curve-bg-img").forEach(n=>n.remove());
+if(p.nazev==="GATE 03"){
+const bg=document.createElement("img");
+bg.src="pozadi_gate.jpg";
+bg.alt="";
+bg.className="curve-bg-img";
+bg.setAttribute("aria-hidden","true");
+bg.draggable=false;
+sec.prepend(bg);
 }
 const gal=document.getElementById("mGallery");gal.innerHTML="";
 const items=p.fotky.length?p.fotky:demo;
