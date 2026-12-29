@@ -32,6 +32,7 @@ header{display:flex;justify-content:space-between;align-items:baseline;margin-bo
 .close-btn:hover{background:#fff;color:#111}
 .modal-hero{position:relative;width:100%;min-height:100vh;padding:90px 28px 60px;display:flex;justify-content:flex-end;align-items:flex-start;overflow:hidden;color:#fff;background:#0b0b0b}
 .modal-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.45),rgba(0,0,0,.15) 50%,rgba(0,0,0,.45));z-index:1;pointer-events:none}
+.modal-hero.no-vignette::after{content:none}
 .bg-video-wrap{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;user-select:none}
 .bg-video-wrap video,.bg-video-wrap img{width:100%;height:100%;object-fit:cover;pointer-events:none}
 .bg-video-wrap img.zoom-bg{transform:scale(1.06);transform-origin:center}
@@ -44,49 +45,13 @@ header{display:flex;justify-content:space-between;align-items:baseline;margin-bo
 .modal-title{font-family:'Newsreader',Georgia,serif;font-size:clamp(2.4rem,5vw,4rem);font-weight:400;line-height:1.08;margin-bottom:24px}
 .modal-desc-block{width:6cm;max-width:100%;font-size:.86rem;line-height:1.6;color:rgba(255,255,255,.95);white-space:pre-line;text-align:left}
 .curve-section{position:relative;overflow:hidden;background:var(--bg);margin-top:-1px;padding:70px 28px 120px}
+.curve-section.bzukot-compact{padding:36px 28px 56px}
 .curve-bg-img{position:absolute;top:-4cm;left:-2px;width:calc(100% + 4px);height:calc(100% + 4cm + 4px);object-fit:cover;pointer-events:none;user-select:none;z-index:0}
 .curve-bg-img.zoom-bg{transform:scale(1.06);transform-origin:center}
 .curve-bg-img.mirror-bg{transform:scaleX(-1);transform-origin:center}
+.curve-bg-img.bzukot-fit{top:0;left:0;width:100%;height:100%;object-fit:cover;transform:none}
 .curve-gallery{position:relative;z-index:1;max-width:960px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+.curve-section.bzukot-compact .curve-gallery{gap:4px}
 .curve-item{width:84px;height:84px;object-fit:cover;cursor:zoom-in;border:1px solid rgba(255,255,255,.12);transition:.25s;display:block;background:#1a1a1a}
-.curve-item:hover{transform:scale(1.18);box-shadow:0 8px 24px rgba(0,0,0,.6);z-index:5}
-.about-hero{position:relative;width:100%;min-height:100vh;padding:90px 28px 60px;display:flex;align-items:flex-start;overflow:hidden;color:#fff;background:#0b0b0b}
-.about-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,rgba(0,0,0,.65) 0%,rgba(0,0,0,.3) 55%,rgba(0,0,0,.15) 100%);z-index:1;pointer-events:none}
-.about-bg-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
-.about-content{position:relative;z-index:2;max-width:440px}
-.about-title{font-family:'Newsreader',Georgia,serif;font-size:clamp(2.4rem,4.5vw,3.6rem);font-weight:400;margin-bottom:22px;line-height:1.1}
-.about-text{font-size:1rem;line-height:1.65;color:rgba(255,255,255,.95);white-space:pre-line;margin-bottom:36px}
-.about-links{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
-.about-links a{color:#fff;text-decoration:none;font-size:.95rem;border-bottom:1px solid rgba(255,255,255,.45);padding-bottom:3px;transition:.2s}
-.about-links a:hover{border-color:#fff}
-.lightbox{display:none;position:fixed;inset:0;background:rgba(11,11,11,.96);backdrop-filter:blur(8px);z-index:2000;align-items:center;justify-content:center;padding:30px;cursor:zoom-out}
-.lightbox.active{display:flex;animation:fadeIn .2s ease}
-.lightbox-content{max-width:84vw;max-height:86vh;box-shadow:0 20px 50px rgba(0,0,0,.5);cursor:default}
-.lb-nav{position:fixed;top:50%;transform:translateY(-50%);background:rgba(20,20,20,.9);border:1px solid rgba(255,255,255,.2);color:#fff;width:44px;height:44px;border-radius:50%;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.2s;z-index:2010}
-.lb-nav:hover{background:#fff;color:#111}
-.lb-prev{left:24px}.lb-next{right:24px}
-.lb-count{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);font-size:.8rem;color:#999;pointer-events:none}
-@media(max-width:750px){.modal-hero{justify-content:flex-start}.modal-right-col{align-items:flex-start;text-align:left}.curve-item{width:68px;height:68px}.lb-prev{left:12px}.lb-next{right:12px}}
-</style>
-</head>
-<body>
-<header>
-<h1 class="site-title" id="openAbout" title="O mně">Anna Listopadová</h1>
-<div class="site-contact"><a href="mailto:annna.listopadova@gmail.com">annna.listopadova@gmail.com</a><a href="https://instagram.com" target="_blank" rel="noopener">Instagram (@anlistopadovana) ↗</a></div>
-</header>
-<main class="project-list" id="list"></main>
-<div class="modal-overlay" id="modal">
-<button class="close-btn" id="closeModal">Zavřít ✕</button>
-<div class="modal-hero" id="mHero">
-<div class="bg-video-wrap" id="mVideoBg"></div>
-<div class="modal-right-col"><div class="modal-meta" id="mMeta"></div><h2 class="modal-title" id="mTitle"></h2><div class="modal-desc-block" id="mDesc"></div></div>
-</div>
-<div class="curve-section"><div class="curve-gallery" id="mGallery"></div></div>
-</div>
-<div class="modal-overlay" id="aboutModal">
-<button class="close-btn" id="closeAbout">Zavřít ✕</button>
-<div class="about-hero">
-<img src="" id="aBgImg" class="about-bg-img" alt="Anna Listopadová">
-<div class="about-content">
-<h2 class="about-title">Anna Listopadová</h2>
-<p class="
+.curve-section.bzukot-compact .curve-item{width:64px;height:64px}
+.curve-item:hover{transform:scale(1.18);box-shadow:0 8px 24px rgba(0,0,0,.6);z
