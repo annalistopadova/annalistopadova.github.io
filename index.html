@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Anna Listopadová</title>
-<link rel="preconnect" href="https://googleapis.com">
-<link rel="preconnect" href="https://gstatic.com" crossorigin>
-<link href="https://googleapis.com" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Newsreader:wght@400&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0b0b0b;--text:#f5f5f5;--muted:#999;--border:#2a2a2a}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -48,7 +48,7 @@ header{display:flex;justify-content:space-between;align-items:baseline;margin-bo
 .curve-bg-img.zoom-bg{transform:scale(1.06);transform-origin:center}
 .curve-bg-img.mirror-bg{transform:scaleX(-1);transform-origin:center}
 .curve-gallery{position:relative;z-index:1;max-width:960px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
-.curve-item{width:84px;height:84px;object-fit:cover;cursor:zoom-in;border:1px solid rgba(255,255,255,.12);transition:.25s;display:block}
+.curve-item{width:84px;height:84px;object-fit:cover;cursor:zoom-in;border:1px solid rgba(255,255,255,.12);transition:.25s;display:block;background:#1a1a1a}
 .curve-item:hover{transform:scale(1.18);box-shadow:0 8px 24px rgba(0,0,0,.6);z-index:5}
 .about-hero{position:relative;width:100%;min-height:100vh;padding:90px 28px 60px;display:flex;align-items:flex-start;overflow:hidden;color:#fff;background:#0b0b0b}
 .about-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,rgba(0,0,0,.65) 0%,rgba(0,0,0,.3) 55%,rgba(0,0,0,.15) 100%);z-index:1;pointer-events:none}
@@ -129,7 +129,7 @@ let aktItems=[],aktIsImg=false,aktIdx=0;
 function ukazLb(i){
 aktIdx=(i+aktItems.length)%aktItems.length;lbStage.innerHTML="";
 const big=aktIsImg?document.createElement("img"):document.createElement("div");
-if(aktIsImg){big.src=aktItems[aktIdx];}else{big.style.width="min(420px,75vw)";big.style.height="min(420px,75vw)";big.style.background=aktItems[aktIdx];}
+if(aktIsImg){big.src=aktItems[aktIdx];big.onerror=()=>big.remove();}else{big.style.width="min(420px,75vw)";big.style.height="min(420px,75vw)";big.style.background=aktItems[aktIdx];}
 big.className="lightbox-content";big.onclick=e=>e.stopPropagation();lbStage.appendChild(big);
 lbCount.textContent=(aktIdx+1)+" / "+aktItems.length;lb.classList.add("active");
 }
@@ -140,7 +140,7 @@ projekty.forEach((p,idx)=>{
 const row=document.createElement("div");row.className="project-row";
 let th="";
 if(p.video&&!p.video.includes("http")){th=`<video src="${p.video}" class="row-thumb" autoplay loop muted playsinline disablePictureInPicture></video>`;}
-else if(p.fotky.length){th=`<img src="${p.fotky[0]}" class="row-thumb" alt="">`;}
+else if(p.fotky.length){th=`<img src="${p.fotky[0]}" class="row-thumb" alt="" onerror="this.style.display='none'">`;}
 else{th=`<span class="row-thumb" style="background:${p.barva||'#222'}"></span>`;}
 row.innerHTML=`<span class="row-title">${p.nazev}</span>${th}<span class="row-meta">${p.cislo} ${p.rok}</span>`;
 row.onclick=()=>{
@@ -148,9 +148,9 @@ document.getElementById("mMeta").textContent=p.cislo+" — "+p.rok;document.getE
 const vb=document.getElementById("mVideoBg");vb.innerHTML="";
 const isStopa=p.nazev==="Workshop: Zanechat stopu";
 if(p.nazev==="You are here!"){
-vb.innerHTML=`<img src="pozadi_pruvodce.pdf" class="zoom-bg" alt="">`;
+vb.innerHTML=`<img src="pozadi_pruvodce.pdf" class="zoom-bg" alt="" onerror="this.remove()">`;
 }else if(p.pozadi){
-vb.innerHTML=`<img src="${p.pozadi}" class="${isStopa?'mirror-bg':''}" alt="">`;
+vb.innerHTML=`<img src="${p.pozadi}" class="${isStopa?'mirror-bg':''}" alt="" onerror="this.remove()">`;
 }else if(p.video){
 if(p.video.includes("http")){vb.innerHTML=`<iframe src="${p.video}" allow="autoplay; fullscreen"></iframe>`;}
 else{const v=document.createElement("video");v.src=p.video;v.autoplay=true;v.loop=true;v.muted=true;v.playsInline=true;v.disablePictureInPicture=true;v.controls=false;vb.appendChild(v);v.play().catch(()=>{});}
@@ -174,13 +174,14 @@ bg.alt="";
 bg.className="curve-bg-img"+(curveBgZoom?" zoom-bg":"")+(isStopa?" mirror-bg":"");
 bg.setAttribute("aria-hidden","true");
 bg.draggable=false;
+bg.onerror=()=>bg.remove();
 sec.prepend(bg);
 }
 const gal=document.getElementById("mGallery");gal.innerHTML="";
 const items=p.fotky.length?p.fotky:demo;
 items.forEach((it,i)=>{
 const el=p.fotky.length?document.createElement("img"):document.createElement("div");
-if(p.fotky.length){el.src=it;}else{el.style.background=it;}
+if(p.fotky.length){el.src=it;el.onerror=()=>{el.style.opacity="0.25";};}else{el.style.background=it;}
 el.className="curve-item";
 const prog=items.length>1?i/(items.length-1):0.5;
 el.style.marginLeft=krivka(idx,prog)+"%";
